@@ -225,21 +225,26 @@ async function callTextModel(systemInstruction, userPrompt) {
   if (!base) {
     throw new Error(`TEXT_BASE_URL is required when TEXT_PROVIDER="${TEXT_PROVIDER}".`);
   }
+  const payload = {
+    model: TEXT_MODEL,
+    response_format: { type: "json_object" },
+    messages: [
+      { role: "system", content: systemInstruction },
+      { role: "user", content: userPrompt }
+    ]
+  };
+  // Some newer OpenAI / reasoning models only accept the default temperature (1),
+  // so omit it unless TEXT_TEMPERATURE is explicitly set.
+  if (process.env.TEXT_TEMPERATURE !== undefined && process.env.TEXT_TEMPERATURE !== "") {
+    payload.temperature = Number(process.env.TEXT_TEMPERATURE);
+  }
   const res = await fetch(`${base}/chat/completions`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${TEXT_API_KEY}`
     },
-    body: JSON.stringify({
-      model: TEXT_MODEL,
-      temperature: 0.95,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: systemInstruction },
-        { role: "user", content: userPrompt }
-      ]
-    })
+    body: JSON.stringify(payload)
   });
   if (!res.ok) throw new Error(`${TEXT_PROVIDER} text failed (${res.status}): ${await res.text()}`);
   const data = await res.json();
