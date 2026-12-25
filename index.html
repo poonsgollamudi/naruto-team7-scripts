@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team 7 VA Scripts — Hidden Leaf Comedy Scrolls</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-shinobi">
+  <!-- Subtle background chakra & leaf pattern -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <!-- Headband-inspired top navigation bar -->
+  <header class="site-header">
+    <div class="headband-strip">
+      <div class="brand">
+        <div class="headband-plate" aria-hidden="true">
+          <span class="rivet rivet-tl"></span>
+          <span class="rivet rivet-tr"></span>
+          <span class="rivet rivet-bl"></span>
+          <span class="rivet rivet-br"></span>
+          <!-- Crisp Hidden Leaf swirl SVG -->
+          <svg class="leaf-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 12C20 12 12 22 12 34C12 46 21 53 33 53C45 53 52 44 52 33C52 24 46 18 37 18C29 18 23 23 23 31C23 38 28 42 34 42C39 42 43 38 43 33C43 29 40 27 36 27C33 27 31 29 31 32" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M12 34L6 40" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M44 14L53 7L49 20" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-kicker">KONOHAGAKURE · SQUAD 7</div>
+          <h1>Team 7 VA Scripts</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="episode-count" class="rank-pill">0 Scrolls</span>
+        <button id="toggle-theme" class="btn btn-shinobi" type="button" title="Switch between Night Village and Parchment Scroll themes">
+          Scroll Paper
+        </button>
+        <button id="toggle-va-mode" class="btn btn-orange" type="button" title="Larger high-contrast script text for voice acting">
+          VA Read Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left mission board sidebar -->
+    <aside class="sidebar" aria-label="Mission Scroll Archive">
+      <div class="sidebar-head">
+        <h2>
+          <svg class="mini-shuriken" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 1zm0 8.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z" fill="currentColor"/>
+          </svg>
+          Mission Scrolls
+        </h2>
+        <span class="sidebar-hint">Sat &amp; Sun · 9 AM</span>
+      </div>
+      <div id="episode-list" class="episode-list"></div>
+
+      <div class="sidebar-footer-card">
+        <div class="scroll-stamp">TEAM 7</div>
+        <p>New 1–2 min comedy scripts &amp; 4 anime storyboard panels drop every weekend.</p>
+      </div>
+    </aside>
+
+    <!-- Main scroll reader -->
+    <div class="scroll-shell">
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true">
+        <span class="roller-cap"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-cap"></span>
+      </div>
+
+      <section id="reader" class="reader" aria-live="polite">
+        <div class="empty-state">
+          <h2>No scrolls yet</h2>
+          <p>Your Saturday and Sunday Team 7 scripts will appear here automatically.</p>
+        </div>
+      </section>
+
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true">
+        <span class="roller-cap"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-cap"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox modal for storyboard panels -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Storyboard panel preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="episodes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
