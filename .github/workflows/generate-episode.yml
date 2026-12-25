@@ -32,9 +32,21 @@ jobs:
 
       - name: Generate script and 4 storyboard panels
         env:
+          # Provider selection (defaults to Gemini if unset)
+          TEXT_PROVIDER: ${{ vars.TEXT_PROVIDER || 'gemini' }}
+          TEXT_MODEL: ${{ vars.TEXT_MODEL || vars.GEMINI_TEXT_MODEL }}
+          TEXT_BASE_URL: ${{ vars.TEXT_BASE_URL }}
+          IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER || 'gemini' }}
+          IMAGE_MODEL: ${{ vars.IMAGE_MODEL || vars.GEMINI_IMAGE_MODEL }}
+          IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
+
+          # API keys (add whichever secret(s) match your chosen providers)
+          TEXT_API_KEY: ${{ secrets.TEXT_API_KEY }}
+          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL || 'gemini-2.5-flash' }}
-          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
           EPISODE_DAY_TAG: ${{ github.event.inputs.day_tag }}
         run: node scripts/generate-episode.mjs
 
