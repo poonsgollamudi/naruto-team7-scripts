@@ -2,6 +2,40 @@
 // Newest episodes go at the top of the array.
 window.NARUTO_EPISODES = [
   {
+    "id": "2026-12-25_the-runaway-festival-drum",
+    "date": "2026-12-25",
+    "dayTag": "Bonus Drop",
+    "title": "The Runaway Festival Drum",
+    "runtime": "1:35 – 1:50",
+    "setting": "On Konoha’s steep market lane, Team 7 must deliver a huge festival drum without letting it roll or be struck.",
+    "cast": [
+      "Naruto Uzumaki",
+      "Sasuke Uchiha",
+      "Sakura Haruno",
+      "Kakashi Hatake"
+    ],
+    "sourceFile": "2026-12-25_the-runaway-festival-drum.md",
+    "images": [
+      {
+        "src": "images/2026-12-25_the-runaway-festival-drum/panel-1.png",
+        "caption": "Panel 1 — Naruto gets carried away"
+      },
+      {
+        "src": "images/2026-12-25_the-runaway-festival-drum/panel-2.png",
+        "caption": "Panel 2 — A very round roadblock"
+      },
+      {
+        "src": "images/2026-12-25_the-runaway-festival-drum/panel-3.png",
+        "caption": "Panel 3 — Teamwork, with a little grumbling"
+      },
+      {
+        "src": "images/2026-12-25_the-runaway-festival-drum/panel-4.png",
+        "caption": "Panel 4 — The drum has a new player"
+      }
+    ],
+    "script": "**KAKASHI HATAKE** *(reading the mission slip)*: Deliver this ceremonial drum to the east gate. Keep it intact, and do not strike it before the festival.\n**NARUTO UZUMAKI** *(confidently)*: Easy! I’ll carry it.\n**SAKURA HARUNO** *(skeptical)*: It’s bigger than you are.\n**NARUTO UZUMAKI** *(already underneath it)*: Then I’ll carry it from underneath!\n**SASUKE UCHIHA** *(dryly)*: That’s called being crushed.\n**[SFX: A heavy wooden creak, then a sudden rumble.]\n**KAKASHI HATAKE** *(watching it roll)*: And now it’s carrying Naruto.\n![Panel 1 — Naruto gets carried away](images/2026-12-25_the-runaway-festival-drum/panel-1.png)\n**NARUTO UZUMAKI** *(popping out from behind the drum)*: Shadow Clone Jutsu! Make a wall!\n**SAKURA HARUNO** *(commanding)*: Not a wall! A wedge! Sasuke, block the lane. Naruto, get clear!\n**SASUKE UCHIHA** *(bracing himself)*: I know how to stop a drum.\n**NARUTO UZUMAKI** *(racing beside it)*: Great! Stop it before it gets to the dumpling stall!\n![Panel 2 — A very round roadblock](images/2026-12-25_the-runaway-festival-drum/panel-2.png)\n**SASUKE UCHIHA** *(straining)*: It’s heavier than it looks.\n**SAKURA HARUNO** *(grabbing the rim)*: It’s a tree trunk with festival paint! Push together!\n**KAKASHI HATAKE** *(helpfully, from the side)*: I’d assist, but I’m supervising.\n**SAKURA HARUNO** *(glowering)*: Supervise with your hands!\n**[SFX: Drum bumps over a stone—BOOM.]\n![Panel 3 — Teamwork, with a little grumbling](images/2026-12-25_the-runaway-festival-drum/panel-3.png)\n**NARUTO UZUMAKI** *(dazed, stuck halfway inside)*: I didn’t hit it! The road hit me!\n**SASUKE UCHIHA** *(deadpan)*: The road has excellent timing.\n**KAKASHI HATAKE** *(checking the drum)*: Still intact. And technically, nobody struck it.\n**SAKURA HARUNO** *(pointedly)*: Naruto is inside it.\n**NARUTO UZUMAKI** *(tapping the wood from within)*: Is this a bad time to ask if it echoes?\n**[SFX: One perfect, booming festival beat.]\n![Panel 4 — The drum has a new player](images/2026-12-25_the-runaway-festival-drum/panel-4.png)\n**KAKASHI HATAKE** *(pleased)*: Delivered on time. Unplayed.\n**NARUTO UZUMAKI** *(from inside the drum)*: Then why did the whole village just clap?\n\n## Performance Notes\n- Let Kakashi’s calm observations contrast with the drum’s escalating chaos.\n- Build the effort sounds into a shared rhythm before the final boom."
+  },
+  {
     "id": "2026-12-25_the-great-scroll-of-refunds",
     "date": "2026-12-25",
     "dayTag": "Bonus Drop",
