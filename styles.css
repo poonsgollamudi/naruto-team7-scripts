@@ -923,6 +923,186 @@ body.va-mode .inline-panel img {
   color: var(--text-muted);
 }
 
+/* Sidebar search & filter */
+.sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  margin-bottom: 0.85rem;
+}
+
+.sidebar-search,
+.sidebar-select {
+  width: 100%;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.46rem 0.68rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.14s ease;
+}
+
+.sidebar-search:focus,
+.sidebar-select:focus {
+  border-color: var(--konoha-orange);
+}
+
+.sidebar-empty {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem 0.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+}
+
+/* Rehearsal Character Highlighter */
+.cast-chip {
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.cast-chip:hover {
+  transform: translateY(-1px);
+}
+
+.cast-chip.active {
+  box-shadow: 0 0 0 2px currentColor, 0 6px 16px rgba(0, 0, 0, 0.35);
+  background: var(--bg-elevated);
+}
+
+.cast-chip-reset {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.script-body.has-highlight .script-line.is-dialogue {
+  opacity: 0.28;
+  transition: opacity 0.18s ease, box-shadow 0.18s ease;
+}
+
+.script-body.has-highlight .script-line.is-dialogue.is-highlighted {
+  opacity: 1;
+  box-shadow: 0 0 0 1px currentColor, 0 8px 20px rgba(0, 0, 0, 0.24);
+  background: rgba(249, 115, 22, 0.09);
+}
+
+.hero-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.script-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+}
+
+/* Teleprompter / Auto-scroll row inside Voice Acting Booth */
+.prompter-row {
+  margin-top: 0.68rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+.prompter-left,
+.prompter-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: var(--konoha-orange);
+  width: 15px;
+  height: 15px;
+}
+
+.prompter-slider {
+  width: 115px;
+  accent-color: var(--konoha-orange);
+  cursor: pointer;
+}
+
+.speed-readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: var(--konoha-orange);
+  min-width: 34px;
+}
+
+/* Silent 3-2-1 Countdown Overlay */
+.countdown-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(6, 8, 14, 0.76);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+}
+
+.countdown-overlay[hidden] {
+  display: none;
+}
+
+.countdown-card {
+  background: var(--bg-elevated);
+  border: 3px solid var(--konoha-orange);
+  border-radius: 18px;
+  padding: 2rem 3rem;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  min-width: 240px;
+}
+
+.countdown-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--konoha-orange);
+  margin-bottom: 0.35rem;
+}
+
+.countdown-number {
+  font-size: clamp(4rem, 12vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 28px rgba(249, 115, 22, 0.45);
+}
+
+.countdown-number.is-action {
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  color: var(--konoha-orange);
+}
+
 /* Lightbox */
 .lightbox {
   position: fixed;

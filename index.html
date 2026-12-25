@@ -56,6 +56,12 @@
         </h2>
         <span class="sidebar-hint">Sat &amp; Sun · 9 AM</span>
       </div>
+      <div class="sidebar-tools">
+        <input id="episode-search" class="sidebar-search" type="search" placeholder="Search titles, guests, lines…" aria-label="Search episodes" />
+        <select id="guest-filter" class="sidebar-select" aria-label="Filter by character or guest">
+          <option value="">All Characters</option>
+        </select>
+      </div>
       <div id="episode-list" class="episode-list"></div>
 
       <div class="sidebar-footer-card">
@@ -86,6 +92,15 @@
       </div>
     </div>
   </main>
+
+  <!-- Silent 3-2-1 Visual Countdown Overlay -->
+  <div id="countdown-overlay" class="countdown-overlay" hidden aria-live="assertive" role="status">
+    <div class="countdown-card">
+      <div class="countdown-label">Quiet on set…</div>
+      <div id="countdown-number" class="countdown-number">3</div>
+      <button id="countdown-cancel" class="btn btn-shinobi" type="button">Cancel</button>
+    </div>
+  </div>
 
   <!-- Lightbox modal for storyboard panels -->
   <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Storyboard panel preview">
