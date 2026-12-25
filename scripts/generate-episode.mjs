@@ -65,6 +65,42 @@ function sanitizeSlug(raw) {
     .slice(0, 48) || "team7-comedy";
 }
 
+const REFERENCE_IMAGE_PATHS = [
+  path.join(ROOT, "images", "2026-12-25_early-kakashi-impostor", "panel-1-shock.jpg")
+];
+
+const CHARACTER_SHEET = `
+STRICT CHARACTER DESIGN SHEET (match Classic Naruto Part 1 anime designs AND the attached reference image exactly):
+- **Naruto Uzumaki**: 12-year-old boy, spiky bright golden-yellow hair, bright blue eyes, THREE distinct whisker marks on each cheek, blue cloth forehead protector with a metal Konoha leaf swirl plate, orange-and-blue high-collar zip tracksuit with white fluffy collar lining, orange pants, blue shinobi sandals, white pouch on right thigh.
+- **Sasuke Uchiha**: 12-year-old boy, spiky jet-black hair framing his face with spiky back and two long cheek-framing bangs, sharp dark onyx eyes, blue forehead protector with metal Konoha leaf plate, dark navy-blue short-sleeve high-collar shirt, white arm warmers, white shorts, dark blue shinobi sandals, bandages on right thigh.
+- **Sakura Haruno**: 12-year-old girl, shoulder-length bubblegum-pink hair parted away from her forehead, bright emerald-green eyes, red cloth forehead protector worn on top of her head with metal Konoha leaf plate, sleeveless red qipao-style dress with white trim and white circle crest on front/back, dark navy tight spandex shorts underneath, dark blue shinobi sandals.
+- **Kakashi Hatake**: Tall lean adult shinobi, gravity-defying spiky silver-white hair sweeping to the left, dark blue face mask covering nose and mouth, dark blue forehead protector worn tilted low over his LEFT eye (only his relaxed half-lidded right eye visible), dark navy long-sleeve shirt and pants, olive-green Konoha flak jacket with red swirl patch on the left shoulder, fingerless navy gloves, dark blue sandals.
+- Art style: Classic early-2000s Naruto (Part 1) TV anime cel-shaded style — crisp black ink outlines, flat-to-soft cel shading, expressive anime comedy reactions, bright sunlit backgrounds. Keep every character's face, hair, outfit, and colors IDENTICAL to the reference image.
+`.trim();
+
+function loadReferenceImages(castList = []) {
+  const refs = [...REFERENCE_IMAGE_PATHS];
+  const hasGuy = castList.some((c) => c.toLowerCase().includes("guy"));
+  if (hasGuy) {
+    refs.push(
+      path.join(ROOT, "images", "2026-12-25_early-kakashi-impostor", "panel-3-guy-arrives.jpg")
+    );
+  }
+  const parts = [];
+  for (const imgPath of refs) {
+    if (!fs.existsSync(imgPath)) continue;
+    const ext = path.extname(imgPath).toLowerCase();
+    const mimeType = ext === ".png" ? "image/png" : "image/jpeg";
+    parts.push({
+      inlineData: {
+        mimeType,
+        data: fs.readFileSync(imgPath).toString("base64")
+      }
+    });
+  }
+  return parts;
+}
+
 async function generateScriptPlan(existingEpisodes, dateStr) {
   const recentSummary = existingEpisodes
     .slice(0, 15)
@@ -103,7 +139,7 @@ Return a single JSON object matching this exact schema:
   "panels": [
     {
       "caption": "Panel 1 — Short funny caption",
-      "prompt": "Detailed widescreen 16:9 classic shonen cel-shaded anime comedy illustration prompt matching beat 1. Describe characters visually (spiky blond boy in orange-blue tracksuit, raven-haired boy in dark blue high-collar shirt, pink-haired girl in red dress, silver-haired masked mentor in green flak jacket, plus any guest). Explicitly state: NO text, NO speech bubbles, NO captions."
+      "prompt": "Scene description naming Naruto Uzumaki, Sasuke Uchiha, Sakura Haruno, Kakashi Hatake (and any guest) explicitly, focusing on their comedic poses, facial expressions, camera angle, props, and Konoha setting. Explicitly end with: NO text, NO speech bubbles, NO captions."
     },
     { "caption": "Panel 2 — ...", "prompt": "..." },
     { "caption": "Panel 3 — ...", "prompt": "..." },
@@ -150,8 +186,17 @@ function extFromMime(mimeType) {
   return "png";
 }
 
-async function generateImage(promptText) {
-  const fullPrompt = `${promptText}\n\nStyle: widescreen 16:9 classic early-2000s shonen cel-shaded anime comedy illustration, crisp ink lines, vibrant colors, expressive anime faces. NO text, NO speech bubbles, NO captions, NO watermarks.`;
+async function generateImage(promptText, referenceParts = []) {
+  const fullPrompt = `Generate a widescreen 16:9 anime comedy storyboard panel.
+
+Use the attached reference image(s) strictly for character appearance, facial features, hairstyles, headbands, outfits, colors, and cel-shaded anime art style. DO NOT copy the poses or background of the reference image — draw a completely new scene matching the description below.
+
+${CHARACTER_SHEET}
+
+SCENE TO DRAW:
+${promptText}
+
+RULES: NO text, NO speech bubbles, NO captions, NO watermarks, NO subtitles.`;
 
   // Imagen models use :predict; Gemini image models use :generateContent
   if (IMAGE_MODEL.startsWith("imagen-")) {
@@ -179,11 +224,12 @@ async function generateImage(promptText) {
   }
 
   const url = `${API_BASE}/${IMAGE_MODEL}:generateContent?key=${encodeURIComponent(API_KEY)}`;
+  const userParts = [...referenceParts, { text: fullPrompt }];
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: fullPrompt }] }],
+      contents: [{ role: "user", parts: userParts }],
       generationConfig: {
         responseModalities: ["IMAGE", "TEXT"],
         imageConfig: { aspectRatio: "16:9" }
@@ -253,10 +299,13 @@ async function main() {
   const imgDir = path.join(ROOT, "images", episodeId);
   fs.mkdirSync(imgDir, { recursive: true });
 
-  console.log(`Generating 4 storyboard panels with ${IMAGE_MODEL}...`);
+  const referenceParts = loadReferenceImages(plan.cast || []);
+  console.log(
+    `Generating 4 storyboard panels with ${IMAGE_MODEL} (${referenceParts.length} reference image(s))...`
+  );
   const generatedImages = await Promise.all(
     plan.panels.map(async (panel, idx) => {
-      const { buffer, mimeType } = await generateImage(panel.prompt);
+      const { buffer, mimeType } = await generateImage(panel.prompt, referenceParts);
       const ext = extFromMime(mimeType);
       const filename = `panel-${idx + 1}.${ext}`;
       const absPath = path.join(imgDir, filename);
