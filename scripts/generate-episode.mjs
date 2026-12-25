@@ -20,6 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -439,6 +440,34 @@ RULES: NO text, NO speech bubbles, NO captions, NO watermarks, NO subtitles.`;
 
 /* ---------------- OUTPUT WRITERS ---------------- */
 
+function compressToWebpIfAvailable(inputPath, quality = 80, maxWidth = 1280) {
+  const dir = path.dirname(inputPath);
+  const stem = path.basename(inputPath, path.extname(inputPath));
+  const webpPath = path.join(dir, `${stem}.webp`);
+  try {
+    execFileSync(
+      "cwebp",
+      ["-quiet", "-q", String(quality), "-resize", String(maxWidth), "0", inputPath, "-o", webpPath],
+      { stdio: "ignore" }
+    );
+    if (fs.existsSync(webpPath) && fs.statSync(webpPath).size > 0) {
+      const before = fs.statSync(inputPath).size;
+      const after = fs.statSync(webpPath).size;
+      if (after < before) {
+        fs.unlinkSync(inputPath);
+        console.log(
+          `Compressed ${path.basename(inputPath)} -> ${path.basename(webpPath)} (${Math.round(before / 1024)}KB -> ${Math.round(after / 1024)}KB)`
+        );
+        return webpPath;
+      }
+      fs.unlinkSync(webpPath);
+    }
+  } catch (_) {
+    // cwebp not installed locally — keep original image
+  }
+  return inputPath;
+}
+
 function buildMarkdownFile(episode) {
   const castLines = (episode.cast || []).map((c) => `  - **${c}**`).join("\n");
   return `# ${episode.title}
@@ -491,8 +520,11 @@ async function main() {
     plan.panels.map(async (panel, idx) => {
       const { buffer, mimeType } = await generateImage(panel.prompt, referenceFiles);
       const ext = extFromMime(mimeType);
-      const filename = `panel-${idx + 1}.${ext}`;
-      fs.writeFileSync(path.join(imgDir, filename), buffer);
+      const rawFilename = `panel-${idx + 1}.${ext}`;
+      const rawPath = path.join(imgDir, rawFilename);
+      fs.writeFileSync(rawPath, buffer);
+      const finalPath = compressToWebpIfAvailable(rawPath);
+      const filename = path.basename(finalPath);
       return {
         src: `images/${episodeId}/${filename}`,
         caption: panel.caption || `Panel ${idx + 1}`

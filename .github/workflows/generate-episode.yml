@@ -30,6 +30,9 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Install WebP compressor
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+
       - name: Generate script and 4 storyboard panels
         env:
           # Provider selection (defaults to Gemini if unset)
