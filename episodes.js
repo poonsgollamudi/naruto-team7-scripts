@@ -2,6 +2,40 @@
 // Newest episodes go at the top of the array.
 window.NARUTO_EPISODES = [
   {
+    "id": "2026-12-26_hawkward-delivery",
+    "date": "2026-12-26",
+    "dayTag": "Saturday Drop",
+    "title": "Hawkward Delivery",
+    "runtime": "1:35 – 1:50",
+    "setting": "On the roof of Konoha’s messenger-bird loft, Team 7 tests a young hawk’s first scroll delivery.",
+    "cast": [
+      "Naruto Uzumaki",
+      "Sasuke Uchiha",
+      "Sakura Haruno",
+      "Kakashi Hatake"
+    ],
+    "sourceFile": "2026-12-26_hawkward-delivery.md",
+    "images": [
+      {
+        "src": "images/2026-12-26_hawkward-delivery/panel-1.webp",
+        "caption": "Panel 1 — Hokage of the Rooftop"
+      },
+      {
+        "src": "images/2026-12-26_hawkward-delivery/panel-2.webp",
+        "caption": "Panel 2 — Feathered Hat"
+      },
+      {
+        "src": "images/2026-12-26_hawkward-delivery/panel-3.webp",
+        "caption": "Panel 3 — Three Instructions"
+      },
+      {
+        "src": "images/2026-12-26_hawkward-delivery/panel-4.webp",
+        "caption": "Panel 4 — Official Furniture"
+      }
+    ],
+    "script": "**[SFX: Wings fluttering, followed by a sharp squawk]**\n**KAKASHI** *(casual)*: This young hawk needs to learn one simple route: carry the scroll from this perch to the red marker.\n**NARUTO** *(confident)*: Easy! I’ll be the marker. It’ll recognize the future Hokage.\n**SAKURA** *(dryly)*: It’ll recognize the loudest thing on the roof.\n**SASUKE** *(cool)*: Same difference, apparently.\n![Panel 1 — Hokage of the Rooftop](images/2026-12-26_hawkward-delivery/panel-1.webp)\n**KAKASHI** *(instructing)*: Hold still, Naruto. No shouting, waving, or offering it food.\n**NARUTO** *(offended whisper)*: I wasn’t going to offer it food.\n**SAKURA** *(noticing)*: You’re holding a rice ball behind your back.\n**NARUTO** *(hushed)*: It’s a decoy. For my stomach.\n**[SFX: A quick flap, then talons landing on cloth]**\n**NARUTO** *(strained)*: It’s on my head! Is this the official greeting of the hawk village?\n![Panel 2 — Feathered Hat](images/2026-12-26_hawkward-delivery/panel-2.webp)\n**SASUKE** *(impatient)*: The marker’s over here. Give me the scroll.\n**KAKASHI** *(amused)*: Go ahead. Demonstrate a calm, reliable target.\n**SASUKE** *(flat)*: I am calm.\n**SAKURA** *(to Sasuke)*: Your eye is twitching.\n**NARUTO** *(muffled under feathers)*: It’s probably intimidated by his personality!\n**[SFX: Wings beat; the hawk snatches the scroll]**\n![Panel 3 — Three Instructions](images/2026-12-26_hawkward-delivery/panel-3.webp)\n**SAKURA** *(pointing)*: It’s flying! Sasuke, the marker!\n**SASUKE** *(calling out)*: Here!\n**NARUTO** *(calling louder)*: Here! I’m the Hokage! I have snacks!\n**KAKASHI** *(mildly alarmed)*: Those are three very different instructions.\n**[SFX: A swoop, a tiny thump, then paper rustling]**\n![Panel 4 — Official Furniture](images/2026-12-26_hawkward-delivery/panel-4.webp)\n**SAKURA** *(reading the scroll)*: Delivery complete. It says, “To Kakashi Hatake.”\n**KAKASHI** *(pleased)*: Excellent. It found the recipient.\n**NARUTO** *(looking up)*: Then why’s it still on my head?\n**SASUKE** *(deadpan)*: It found the perch, too.\n**NARUTO** *(resigned)*: Great. I’ve been promoted to furniture.\n\n## Performance Notes\n- Let Naruto whisper with heroic intensity, as if the hawk is a rival ninja.\n- Keep Sasuke’s annoyance restrained; Sakura’s practical observations should cut through the chaos.\n- Play the final beat with a tiny proud hawk and Naruto trying not to move."
+  },
+  {
     "id": "2026-12-25_the-runaway-festival-drum",
     "date": "2026-12-25",
     "dayTag": "Bonus Drop",
