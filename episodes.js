@@ -2,6 +2,41 @@
 // Newest episodes go at the top of the array.
 window.NARUTO_EPISODES = [
   {
+    "id": "2026-12-27_noodle-press-panic",
+    "date": "2026-12-27",
+    "dayTag": "Sunday Drop",
+    "title": "The Noodle Press Panic",
+    "runtime": "1:35 – 1:50",
+    "setting": "Inside Ichiraku Ramen’s kitchen, an old hand-cranked noodle press is due for a careful test before the lunch rush.",
+    "cast": [
+      "Naruto Uzumaki",
+      "Sasuke Uchiha",
+      "Sakura Haruno",
+      "Kakashi Hatake",
+      "Teuchi"
+    ],
+    "sourceFile": "2026-12-27_noodle-press-panic.md",
+    "images": [
+      {
+        "src": "images/2026-12-27_noodle-press-panic/panel-1.webp",
+        "caption": "Panel 1 — The crank wins"
+      },
+      {
+        "src": "images/2026-12-27_noodle-press-panic/panel-2.webp",
+        "caption": "Panel 2 — Precision, technically"
+      },
+      {
+        "src": "images/2026-12-27_noodle-press-panic/panel-3.webp",
+        "caption": "Panel 3 — Kakashi’s lunch disguise"
+      },
+      {
+        "src": "images/2026-12-27_noodle-press-panic/panel-4.webp",
+        "caption": "Panel 4 — A tidy tangle"
+      }
+    ],
+    "script": "**[SFX: A wooden crank squeaks, then clunks.]**\n**TEUCHI** *(concerned)*: Easy on that handle. The press is old, the rollers are delicate, and lunch begins in ten minutes. Turn it slowly, and fresh noodles will come out in perfect strands.\n**NARUTO** *(eager)*: Got it! Slow, careful, gentle—like a mighty ninja sneaking up on a bowl of ramen!\n**SAKURA** *(warning)*: That is not what sneaking sounds like.\n**NARUTO** *(already cranking)*: Too late! The press has accepted my challenge!\n**[SFX: The crank spins wildly; noodles slither out in a long, wobbly stream.]**\n![Panel 1 — The crank wins](images/2026-12-27_noodle-press-panic/panel-1.webp)\n**TEUCHI** *(alarmed)*: Naruto! That’s enough turning!\n**NARUTO** *(straining)*: I’m not turning! The handle’s turning me!\n**SASUKE** *(coolly)*: Move. I’ll stop it.\n**[SFX: A quick blade flick; noodles flutter everywhere.]**\n![Panel 2 — Precision, technically](images/2026-12-27_noodle-press-panic/panel-2.webp)\n**SAKURA** *(aghast)*: Sasuke! You cut the noodles into a hundred tiny noodles!\n**SASUKE** *(unbothered)*: They’re still noodles.\n**KAKASHI** *(muffled, calm)*: I’d like to file a complaint with whoever wrapped my head in lunch.\n![Panel 3 — Kakashi’s lunch disguise](images/2026-12-27_noodle-press-panic/panel-3.webp)\n**TEUCHI** *(thinking fast)*: The crank can reverse. Turn it backward—slowly—and the rollers will release the dough.\n**SAKURA** *(commanding)*: Naruto, hands off. Sasuke, hold the press steady. Kakashi-sensei, stop eating the evidence!\n**KAKASHI** *(muffled)*: I’m checking the texture.\n**NARUTO** *(focused)*: Backward. Slowly. I can do that!\n**[SFX: The press creaks; the noodle tangle loosens and drops neatly into a bowl.]**\n![Panel 4 — A tidy tangle](images/2026-12-27_noodle-press-panic/panel-4.webp)\n**TEUCHI** *(relieved)*: Perfect! A whole bowl of fresh noodles.\n**NARUTO** *(proud)*: See? Teamwork makes the noodles work!\n**KAKASHI** *(lifting his mask just enough)*: Then teamwork can make my lunch. I’ve already tested the garnish.\n\n## Performance Notes\n- Let Naruto’s confidence outrun his control; make the crank’s acceleration the scene’s comic crescendo.\n- Play Sasuke’s noodle logic completely straight, and Kakashi’s muffled comments as serenely practical."
+  },
+  {
     "id": "2026-12-26_hawkward-delivery",
     "date": "2026-12-26",
     "dayTag": "Saturday Drop",
