@@ -2,6 +2,40 @@
 // Newest episodes go at the top of the array.
 window.NARUTO_EPISODES = [
   {
+    "id": "2027-01-02_scarecrow-squad",
+    "date": "2027-01-02",
+    "dayTag": "Saturday Drop",
+    "title": "The Scarecrow Squad",
+    "runtime": "1:35 – 1:50",
+    "setting": "Team 7 inspects a scarecrow in Konoha’s quiet terraced vegetable plots.",
+    "cast": [
+      "Naruto Uzumaki",
+      "Sasuke Uchiha",
+      "Sakura Haruno",
+      "Kakashi Hatake"
+    ],
+    "sourceFile": "2027-01-02_scarecrow-squad.md",
+    "images": [
+      {
+        "src": "images/2027-01-02_scarecrow-squad/panel-1.webp",
+        "caption": "Panel 1 — Naruto declares war on birds"
+      },
+      {
+        "src": "images/2027-01-02_scarecrow-squad/panel-2.webp",
+        "caption": "Panel 2 — Sasuke’s one-word scare tactic"
+      },
+      {
+        "src": "images/2027-01-02_scarecrow-squad/panel-3.webp",
+        "caption": "Panel 3 — Sakura fixes the real problem"
+      },
+      {
+        "src": "images/2027-01-02_scarecrow-squad/panel-4.webp",
+        "caption": "Panel 4 — Naruto becomes the nesting site"
+      }
+    ],
+    "script": "**[SFX: Crows cawing over rustling leaves]**\n\n**NARUTO** *(hands on hips)*: A scarecrow inspection? Finally, a mission where my enemies are small, feathered, and probably terrible at hand-to-hand combat!\n\n**SAKURA** *(pointing at the field)*: The crows are eating the seedlings. We’re supposed to find out why this scarecrow isn’t working—not challenge the birds to a duel.\n\n**SASUKE** *(coolly)*: It’s obvious. It lacks presence.\n\n**NARUTO** *(offended)*: I have presence! Watch!\n\n![Panel 1 — Naruto declares war on birds](images/2027-01-02_scarecrow-squad/panel-1.webp)\n\n**NARUTO** *(striking a pose)*: Behold! The fearsome Naruto Scarecrow! Tremble, crows, before my—\n\n**[SFX: Crows cawing louder]**\n\n**SAKURA** *(flatly)*: They’re coming closer.\n\n**NARUTO** *(trying to stay still)*: It’s a trick. They’re approaching so they can surrender.\n\n**SASUKE** *(stepping forward)*: Move. I’ll show you how it’s done.\n\n![Panel 2 — Sasuke’s one-word scare tactic](images/2027-01-02_scarecrow-squad/panel-2.webp)\n\n**SASUKE** *(staring down the flock)*: Leave.\n\n**[SFX: Crows flap away]**\n\n**NARUTO** *(aghast)*: They listened to you? That’s not fair! Your face is already a warning sign!\n\n**SAKURA** *(examining the scarecrow)*: The straw’s falling out, and its hat keeps slipping. I’ll fix it.\n\n![Panel 3 — Sakura fixes the real problem](images/2027-01-02_scarecrow-squad/panel-3.webp)\n\n**KAKASHI** *(mildly impressed)*: Good. A mission solved through observation, not shouting. A rare sight.\n\n**NARUTO** *(muttering)*: I observed the crows. They’re rude.\n\n**SAKURA** *(tying the hat securely)*: There. Let’s see if it works.\n\n**[SFX: A few crows settle on Naruto’s shoulders]**\n\n![Panel 4 — Naruto becomes the nesting site](images/2027-01-02_scarecrow-squad/panel-4.webp)\n\n**NARUTO** *(barely moving)*: Sakura… why are they sitting on me?\n\n**SAKURA** *(trying not to laugh)*: You’re wearing the loose straw. They think you’re part of the scarecrow.\n\n**KAKASHI** *(closing his book)*: Excellent. The crops are safe—and Naruto’s finally standing still.\n\n**NARUTO** *(as a crow caws beside his ear)*: I’m billing these birds for the mission!\n\n## Performance Notes\n- Let Naruto’s confidence collapse one tiny caw at a time.\n- Sasuke’s “Leave” should be quiet enough to make it funnier.\n- Hold a beat after the crows perch on Naruto before Sakura explains."
+  },
+  {
     "id": "2026-12-27_noodle-press-panic",
     "date": "2026-12-27",
     "dayTag": "Sunday Drop",
